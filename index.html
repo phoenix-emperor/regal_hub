@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BuildWithBiodun - Central Hub for Web Apps & Projects</title>
+    <meta
+      name="description"
+      content="Explore web-apps, mini-tools, and projects by Biodun. #BuildWithBiodun"
+    />
+    <meta name="theme-color" content="#007bff" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #f8f9fa;
+        --text-color: #333;
+        --card-bg: white;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --link-color: #007bff;
+        --cta-bg: #28a745;
+        --cta-hover: #218838;
+        --hero-bg: linear-gradient(135deg, #007bff, #0056b3);
+        --hero-text: white;
+      }
+      [data-theme="dark"] {
+        --bg-color: #121212;
+        --text-color: #e0e0e0;
+        --card-bg: #1e1e1e;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        --link-color: #4dabf7;
+        --cta-bg: #28a745;
+        --cta-hover: #218838;
+        --hero-bg: linear-gradient(135deg, #1e3a8a, #1e40af);
+        --hero-text: #e0e0e0;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        background: var(--bg-color);
+        transition: background 0.3s, color 0.3s;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        background: var(--card-bg);
+        box-shadow: var(--shadow);
+        z-index: 10;
+      }
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--link-color);
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-color);
+        font-weight: 600;
+        transition: color 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--link-color);
+      }
+      .theme-toggle {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text-color);
+        padding: 0.5rem;
+        border-radius: 50%;
+        transition: color 0.3s;
+      }
+      .theme-toggle:hover {
+        color: var(--link-color);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 4px;
+      }
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: var(--text-color);
+        transition: 0.3s;
+      }
+      .nav-links.mobile {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--card-bg);
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+        gap: 1rem;
+      }
+      .hero {
+        background: var(--hero-bg);
+        color: var(--hero-text);
+        text-align: center;
+        padding: 4rem 1rem;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        margin-bottom: 1rem;
+      }
+      .hero p {
+        font-size: clamp(1rem, 3vw, 1.2rem);
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .profile-img {
+        width: clamp(100px, 20vw, 150px);
+        height: clamp(100px, 20vw, 150px);
+        border-radius: 50%;
+        border: 4px solid var(--hero-text);
+        margin: 1rem auto;
+        display: block;
+      }
+      .cta {
+        background: var(--cta-bg);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.3s;
+        min-width: 200px;
+      }
+      .cta:hover {
+        background: var(--cta-hover);
+      }
+      section {
+        max-width: 1200px;
+        margin: 4rem auto;
+        padding: 0 1rem;
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      .project-card {
+        background: var(--card-bg);
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+      }
+      .project-card h3 {
+        color: var(--link-color);
+        margin-bottom: 0.5rem;
+      }
+      .project-card a {
+        color: var(--cta-bg);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .about {
+        text-align: center;
+      }
+      .about h2 {
+        font-size: clamp(2rem, 4vw, 2.5rem);
+        margin-bottom: 1rem;
+      }
+      footer {
+        background: var(--text-color);
+        color: var(--bg-color);
+        text-align: center;
+        padding: 2rem;
+      }
+      .social-links {
+        margin-bottom: 1rem;
+      }
+      .social-links a {
+        color: var(--bg-color);
+        margin: 0 1rem;
+        text-decoration: none;
+      }
+      @media (max-width: 480px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero {
+          padding: 2rem 1rem;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        section {
+          margin: 2rem auto;
+          padding: 0 0.5rem;
+        }
+      }
+      @media (min-width: 481px) and (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .projects-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 769px) {
+        .hamburger {
+          display: none;
+        }
+        .nav-links {
+          display: flex;
+        }
+      }
+      @media (min-width: 1024px) {
+        .projects-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">#BuildWithBiodun</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark mode"
+        >
+          🌙
+        </button>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </header>
+
+    <section id="home" class="hero">
+      <img
+        src="https://pbs.twimg.com/profile_images/1832856934266851328/uRtFNtKp_400x400.jpg"
+        alt="Biodun's Profile Photo"
+        class="profile-img"
+      />
+      <h1>Welcome to the BuildWithBiodun Hub</h1>
+      <p>
+        Instructor. Developer. Storyteller. Code Whisperer | Chaos Tamer.
+        Coffee-powered ☕ | Humor-enabled 😏 Helping you go from “Uhn?” to
+        “Aha!”
+      </p>
+      <button
+        class="cta"
+        onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})"
+      >
+        Explore Projects
+      </button>
+    </section>
+
+    <section id="projects">
+      <h2
+        style="
+          text-align: center;
+          font-size: clamp(2rem, 4vw, 2.5rem);
+          margin-bottom: 2rem;
+        "
+      >
+        Project Hubs & Mini-Apps
+      </h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>QR Code Generator</h3>
+          <p>
+            Create custom QR codes for menus, events, or business cards. Instant
+            download.
+          </p>
+          <a href="https://your-qr-app-domain.com" target="_blank"
+            >Launch App →</a
+          >
+        </div>
+        <div class="project-card">
+          <h3>WhatsApp Link Generator</h3>
+          <p>
+            Quickly build shareable WhatsApp links with pre-filled messages.
+          </p>
+          <a href="https://your-whatsapp-app-domain.com" target="_blank"
+            >Launch App →</a
+          >
+        </div>
+        <div class="project-card">
+          <h3>Mini-Web App Hub 1</h3>
+          <p>Placeholder for your next tool—e.g., a color palette generator.</p>
+          <a href="https://your-app1-domain.com" target="_blank"
+            >Launch App →</a
+          >
+        </div>
+        <div class="project-card">
+          <h3>Mini-Web App Hub 2</h3>
+          <p>Placeholder for another project—e.g., a task tracker.</p>
+          <a href="https://your-app2-domain.com" target="_blank"
+            >Launch App →</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About Biodun</h2>
+      <p>
+        I'm passionate about turning ideas into interactive web experiences.
+        From front-end magic to full-stack solutions, I build tools that
+        simplify life. Follow along with #BuildWithBiodun on X!
+      </p>
+    </section>
+
+    <footer id="contact">
+      <div class="social-links">
+        <a href="https://x.com/modern_diogenez" target="_blank"
+          >X (@modern_diogenez)</a
+        >
+      </div>
+      <p>&copy; 2025 BuildWithBiodun. #BuildWithBiodun</p>
+    </footer>
+
+    <script>
+      // Theme Toggle
+      const themeToggle = document.getElementById("themeToggle");
+      const body = document.body;
+      const currentTheme =
+        localStorage.getItem("theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light");
+      body.setAttribute("data-theme", currentTheme);
+      themeToggle.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+
+      themeToggle.addEventListener("click", () => {
+        const newTheme =
+          body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        body.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+        themeToggle.textContent = newTheme === "dark" ? "☀️" : "🌙";
+      });
+
+      // Smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document
+            .querySelector(this.getAttribute("href"))
+            .scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Hamburger Menu
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("mobile");
+      });
+
+      // Service Worker Registration with Error Handling
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js", { scope: "/" })
+            .then((reg) => {
+              console.log("Service Worker registered successfully:", reg);
+            })
+            .catch((err) => {
+              console.error("Service Worker registration failed:", err.message);
+              console.log(
+                "Ensure sw.js is in the root directory and served over HTTPS (or localhost for testing)."
+              );
+            });
+        });
+      } else {
+        console.warn("Service Workers are not supported in this browser.");
+      }
+    </script>
+  </body>
+</html>
